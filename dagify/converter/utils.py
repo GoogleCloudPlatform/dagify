@@ -77,7 +77,7 @@ def parse_controlm_tree(root_node, parent):
     """Function to parse control m"""
     for node in root_node:
         match node.tag:
-            case "FOLDER" | "SMART_FOLDER":
+            case "FOLDER" | "SMART_FOLDER" | "SUB_FOLDER":
                 # ufFolder = UFFolder()
                 # ufFolder.from_xml(node)
                 # parent.add_folder(ufFolder)
@@ -87,6 +87,9 @@ def parse_controlm_tree(root_node, parent):
                 ufTask.from_xml(node)
                 parent.add_task(ufTask)
                 parse_controlm_tree(node, ufTask)
+            case _ if root_node.tag == "SUB_FOLDER":
+                # Folder-level conditions and variables do not belong to a job.
+                print("Node: " + node.tag + " is not currently supported in SUB_FOLDER.")
             case "VARIABLE":
                 ufTaskVariable = UFTaskVariable()
                 ufTaskVariable.from_xml(node)
