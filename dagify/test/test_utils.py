@@ -27,6 +27,7 @@ class TestClass(unittest.TestCase):
                         <OUTCOND NAME="ready" SIGN="+" />
                     </JOB>
                     <SUB_FOLDER>
+                        <INCOND NAME="folder_condition" />
                         <JOB JOBNAME="first"><INCOND NAME="ready" /></JOB>
                         <SUB_FOLDER>
                             <JOB JOBNAME="second"><INCOND NAME="ready" /></JOB>
@@ -38,6 +39,7 @@ class TestClass(unittest.TestCase):
         uf = parse_universal_format(root, "controlm")
         tasks = uf.get_tasks()
         self.assertEqual([task.JOBNAME for task in tasks], ["start", "first", "second"])
+        self.assertEqual(tasks[1].get_in_condition_count(), 1)
         for task in tasks:
             task.set_dag_name("example")
         uf.calculate_dag_dependencies_controlm()
